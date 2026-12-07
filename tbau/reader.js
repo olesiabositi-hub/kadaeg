@@ -276,7 +276,7 @@ const placeCard = id => {
   mc.classList.add('on');
   $$('.mchips button').forEach(b => b.classList.toggle('on', b.dataset.id === id));
 };
-const flyTo = id => { const p = PL.find(x => x.id === id); spin = false; map.flyTo({center: p.ll, zoom: id === 'gizel' ? 12.5 : 14, pitch: 66, bearing: map.getBearing() + 25, duration: 2600, essential: true}); placeCard(id); };
+const flyTo = id => { const p = PL.find(x => x.id === id); spin = false; map.flyTo({center: p.ll, zoom: id === 'gizel' ? 12.5 : 13.6, pitch: 58, bearing: -20, duration: 2600, essential: true}); placeCard(id); };
 const openMap = async (focus) => {
   mapw.classList.add('on'); document.body.style.overflow = 'hidden'; $('#mclose').focus();
   if (!map) {
@@ -284,7 +284,7 @@ const openMap = async (focus) => {
     try { await loadMap(); } catch (e) { $('#map').innerHTML = '<div class="mnote">Карта не загрузилась. Проверьте интернет и попробуйте ещё раз.</div>'; return; }
     const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
     if (!gl) { $('#map').innerHTML = '<div class="mnote">Ваш браузер не умеет показывать 3D-карту.</div>'; return; }
-    map = new maplibregl.Map({container: 'map', attributionControl: false, maxPitch: 80, center: [44.52, 42.98], zoom: 9.6, pitch: 40, bearing: 0,
+    map = new maplibregl.Map({container: 'map', attributionControl: false, maxPitch: 72, center: [44.52, 42.98], zoom: 9.6, pitch: 40, bearing: 0,
       style: {version: 8, sources: {
         sat: {type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 18, attribution: 'Снимки © Esri, Maxar, Earthstar Geographics'},
         dem: {type: 'raster-dem', tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding: 'terrarium', tileSize: 256, maxzoom: 13, attribution: 'Рельеф: Mapzen, AWS Terrain Tiles'},
@@ -292,7 +292,7 @@ const openMap = async (focus) => {
         layers: [{id: 'bg', type: 'background', paint: {'background-color': '#1a2024'}},
           {id: 'sat', type: 'raster', source: 'sat', paint: {'raster-saturation': -.18, 'raster-contrast': .08, 'raster-brightness-max': P.theme === 'paper' ? 1 : .86}},
           {id: 'hill', type: 'hillshade', source: 'hs', paint: {'hillshade-exaggeration': .25, 'hillshade-shadow-color': '#0b0e10', 'hillshade-highlight-color': '#fff6e0'}}],
-        terrain: {source: 'dem', exaggeration: 1.45}}});
+        terrain: {source: 'dem', exaggeration: 1.3}}});
     map.addControl(new maplibregl.AttributionControl({compact: true, customAttribution: 'Координаты © OpenStreetMap, lostosetia.ru'}));
     map.addControl(new maplibregl.NavigationControl({visualizePitch: true}), 'top-right');
     map.on('load', () => {
@@ -303,9 +303,9 @@ const openMap = async (focus) => {
         markers[p.id] = new maplibregl.Marker({element: el, anchor: p.anchor || 'bottom'}).setLngLat(p.ll).addTo(map);
       }
       markHere();
-      if (!focus) map.flyTo({center: [44.418, 42.848], zoom: 12.6, pitch: 68, bearing: -28, duration: still ? 0 : 5200, essential: true});
+      if (!focus) map.flyTo({center: [44.418, 42.846], zoom: 12.3, pitch: 58, bearing: -24, duration: still ? 0 : 5200, essential: true});
       else flyTo(focus);
-      const rot = () => { if (spin && mapw.classList.contains('on') && !map.isMoving()) map.setBearing(map.getBearing() + .04); requestAnimationFrame(rot); };
+      const t0 = performance.now(); const rot = () => { if (spin && mapw.classList.contains('on') && !map.isMoving()) map.setBearing(-24 + 14 * Math.sin((performance.now() - t0) / 9000)); if (spin) requestAnimationFrame(rot); };
       if (!still) setTimeout(rot, 5400);
     });
     ['mousedown', 'touchstart', 'wheel'].forEach(ev => map.getCanvas().addEventListener(ev, () => spin = false, {passive: true}));
