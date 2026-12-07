@@ -154,6 +154,8 @@ main{position:relative;z-index:3}
 .pin.necropolis i{background:#f3efe4}
 .pin.river i{background:#6fb7d8}
 .pin span{margin-bottom:6px;padding:4px 10px;border-radius:999px;background:#0b0e10cc;color:#f3eee3;font:600 15px/1.2 "Cormorant Garamond",serif;white-space:nowrap;backdrop-filter:blur(6px)}
+.pin.bottom-left{align-items:flex-start}.pin.bottom-left i{margin-left:-7px}
+.pin.bottom-right{align-items:flex-end}.pin.bottom-right i{margin-right:-7px}
 .pin.here i{animation:pulse 1.8s infinite}
 .pin.here span{background:#e8893a;color:#1b0f06}
 @keyframes pulse{70%{box-shadow:0 0 0 16px #e8893a00,0 2px 8px #000a}100%{box-shadow:0 0 0 0 #e8893a00,0 2px 8px #000a}}

@@ -122,7 +122,7 @@ const scrollToK = (k, smooth) => { const el = paras[Math.min(k, paras.length - 1
 const toc = () => {
   const now = cur ? cur.dataset.c : null, mk = store.get('max', 0);
   const firstK = id => +($('#ch-' + id).parentElement.querySelector('[data-k]')?.dataset.k || 0);
-  open('<h3>Оглавление</h3><div class="k">' + B.chapters.length + ' частей · около ' + Math.round(B.chapters.reduce((a, c) => a + c.min, 0) / 60 * 10) / 10 + ' ч чтения</div><ul class="toc">' +
+  open('<h3>Оглавление</h3><div class="k">' + B.chapters.length + ' частей · около ' + String(Math.round(B.chapters.reduce((a, c) => a + c.min, 0) / 60 * 10) / 10).replace('.', ',') + ' ч чтения</div><ul class="toc">' +
     B.chapters.map(c => '<li class="' + (c.id === now ? 'now' : '') + (firstK(c.id) < mk && c.id !== now ? ' done' : '') + '"><a href="#ch-' + c.id + '"><span class="nn">' + esc(c.num) + '</span><span class="tt">' + esc(c.title) + '</span><span class="mm">' + c.min + ' мин</span></a></li>').join('') + '</ul>');
 };
 const seg = (name, opts, val) => '<div class="seg" data-set="' + name + '">' + opts.map(([v, t]) => '<button type="button" data-v="' + v + '" aria-pressed="' + (String(v) === String(val)) + '">' + t + '</button>').join('') + '</div>';
@@ -282,7 +282,8 @@ const openMap = async (focus) => {
   if (!map) {
     $('#mchips').innerHTML = PL.map(p => '<button type="button" data-id="' + p.id + '">' + esc(p.name) + '</button>').join('');
     try { await loadMap(); } catch (e) { $('#map').innerHTML = '<div class="mnote">Карта не загрузилась. Проверьте интернет и попробуйте ещё раз.</div>'; return; }
-    if (!maplibregl.supported || (maplibregl.supported && !maplibregl.supported())) { $('#map').innerHTML = '<div class="mnote">Ваш браузер не умеет показывать 3D-карту.</div>'; return; }
+    const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
+    if (!gl) { $('#map').innerHTML = '<div class="mnote">Ваш браузер не умеет показывать 3D-карту.</div>'; return; }
     map = new maplibregl.Map({container: 'map', attributionControl: false, maxPitch: 80, center: [44.52, 42.98], zoom: 9.6, pitch: 40, bearing: 0,
       style: {version: 8, sources: {
         sat: {type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 18, attribution: 'Снимки © Esri, Maxar, Earthstar Geographics'},
@@ -297,9 +298,9 @@ const openMap = async (focus) => {
     map.on('load', () => {
       try { map.setSky({'sky-color': '#5f7a8f', 'horizon-color': '#cfc6b3', 'fog-color': '#a9a9a0', 'sky-horizon-blend': .6, 'horizon-fog-blend': .55, 'fog-ground-blend': .35}); } catch (e) {}
       for (const p of PL) {
-        const el = document.createElement('div'); el.className = 'pin ' + p.kind; el.innerHTML = '<span>' + esc(p.name) + '</span><i></i>'; el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', p.name);
+        const el = document.createElement('div'); el.className = 'pin ' + p.kind + (p.anchor ? ' ' + p.anchor : ''); el.innerHTML = '<span>' + esc(p.name) + '</span><i></i>'; el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', p.name);
         el.addEventListener('click', ev => { ev.stopPropagation(); flyTo(p.id); });
-        markers[p.id] = new maplibregl.Marker({element: el, anchor: 'bottom'}).setLngLat(p.ll).addTo(map);
+        markers[p.id] = new maplibregl.Marker({element: el, anchor: p.anchor || 'bottom'}).setLngLat(p.ll).addTo(map);
       }
       markHere();
       if (!focus) map.flyTo({center: [44.418, 42.848], zoom: 12.6, pitch: 68, bearing: -28, duration: still ? 0 : 5200, essential: true});
