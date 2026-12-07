@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Святой Илья горы Тбау — живая книга · Кадæг</title>
+<meta name="description" content="Осетинская повесть барона Икскуля о Залихан и абреке Урус-Хане: апрельская буря над Даргавсом, священная роща и бог грома, который не прощает. Живая книга с кадрами, погодой, звуком и 3D-картой.">
+<meta name="theme-color" content="#0e1215">
+<link rel="canonical" href="https://kadaeg.miyu.academy/tbau/">
+<meta property="og:type" content="book">
+<meta property="og:site_name" content="Кадæг">
+<meta property="og:title" content="Святой Илья горы Тбау — живая книга">
+<meta property="og:description" content="Она приютила беглеца в бурю. Одна ночь — и бог грома не простил никого.">
+<meta property="og:url" content="https://kadaeg.miyu.academy/tbau/">
+<meta property="og:image" content="https://kadaeg.miyu.academy/tbau/media/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1215'/%3E%3Cpath d='M18 4 9 18h6l-2 10 10-15h-6z' fill='%23e8893a'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/pt-serif-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/cormorant-garamond-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('kadaeg.prefs')||'{}');var t=p.theme||(matchMedia('(prefers-color-scheme: light)').matches?'paper':'night');document.documentElement.dataset.theme=t;if(p.contrast)document.documentElement.dataset.contrast=p.contrast}catch(e){}})()</script>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="reader.css">
+</head>
+<body>
+<div class="fibres" aria-hidden="true"></div><div class="vign" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div><canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="hero" id="top">
+  <img class="poster" src="media/E1.webp" alt="" aria-hidden="true">
+  <video autoplay muted loop playsinline preload="auto" poster="media/E1.webp" aria-label="Буря над аулом и горой Тбау"><source src="media/V1.mp4" type="video/mp4"></video>
+  <a class="shelf-link" href="../">← Полка</a>
+  <div class="ht">
+    <div class="kick">Кадæг · книга первая</div>
+    <h1>Святой Илья горы Тбау<i>Повесть о Залихан и Урус-Хане</i></h1>
+    <div class="by">Барон Икскуль · осетинская повесть</div>
+    <p>Она приютила беглеца в бурю. Одна ночь — и бог грома не простил никого.</p>
+    <div class="acts">
+      <a class="go" id="start" href="#ch-1">Читать</a>
+      <a class="go ghost" id="fromStart" href="#ch-1" hidden>С начала</a>
+      <button class="go ghost" id="tocBtn" type="button">Главы</button>
+      <button class="go ghost" id="mapBtn" type="button">◎ Карта мест</button>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
+</header>
+
+<main id="book" aria-label="Текст книги"></main>
+
+<section class="sheet-p" aria-label="Конец">
+  <div class="end">
+    <div class="sep" aria-hidden="true">✦ ✦ ✦</div>
+    <h2>Конец</h2>
+    <p>Всё это случилось на самом деле — в Даргавсской котловине, у горы Тбау. Можно пройти по этим местам на карте.</p>
+    <div class="acts">
+      <button class="go" id="mapEnd" type="button">◎ Открыть карту</button>
+      <button class="go ghost" id="shareBtn" type="button">Поделиться книгой</button>
+      <a class="go ghost" href="../">На полку</a>
+    </div>
+    <p class="credits">Текст: барон Икскуль, «Святой Илья горы Тбау». Переводчик на русский язык не установлен. Текст сверен и исправлен после распознавания. Иллюстрации и видео созданы с помощью нейросетей. Карта: снимки Esri, рельеф Mapzen / AWS Terrain Tiles, координаты OpenStreetMap и «Потерянная Осетия».</p>
+  </div>
+</section>
+
+<div class="prog" id="prog"></div>
+<nav class="bar" id="bar" aria-label="Панель чтения">
+  <button id="bToc" type="button" aria-label="Оглавление"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h11"/></svg></button>
+  <svg class="candle" viewBox="0 0 22 30" aria-hidden="true"><path class="fl" d="M11 2c2 3 3 5 0 8-3-3-2-5 0-8z"/><rect id="wax" class="wax" x="7" y="10" width="8" height="18" rx="1.5"/></svg>
+  <div class="t" id="bT" aria-live="off"><b>Глава I · Гость в бурю</b>0% книги</div>
+  <button id="bMap" type="button" aria-label="Карта мест"><svg viewBox="0 0 24 24"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg></button>
+  <button id="bSnd" type="button" aria-pressed="false" aria-label="Звук"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
+  <button id="bFs" type="button" aria-label="Настройки чтения" style="font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600">Аа</button>
+</nav>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Панель"><div class="card" id="card"></div></div>
+<div class="toast" id="toast" role="status"><span></span><button type="button" class="go-on">Продолжить</button><button type="button" class="x2" aria-label="Скрыть">×</button></div>
+
+<div class="mapw" id="mapw" role="dialog" aria-modal="true" aria-label="Карта мест повести">
+  <div id="map"></div>
+  <div class="mhead"><h3>Даргавсская котловина<small>Реальные места повести · Северная Осетия</small></h3><button class="mbtn" id="mclose" type="button" aria-label="Закрыть карту">×</button></div>
+  <div class="mcard" id="mcard"></div>
+  <div class="mchips" id="mchips"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<script src="book.js"></script>
+<script src="places.js"></script>
+<script>window.SOUNDTRACK = null; /* например: "audio/theme.mp3" — саундтрек из Suno */</script>
+<script src="reader.js"></script>
+</body>
+</html>

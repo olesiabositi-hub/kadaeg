@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Кадæг — живые книги осетинских историй</title>
+<meta name="description" content="Кадæг — онлайн-полка редких осетинских историй на русском: живые книги с кадрами, погодой, звуком и картами реальных мест. Первая книга — «Святой Илья горы Тбау».">
+<meta name="theme-color" content="#0e1215">
+<link rel="canonical" href="https://kadaeg.miyu.academy/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Кадæг">
+<meta property="og:title" content="Кадæг — живые книги осетинских историй">
+<meta property="og:description" content="Первая книга на полке — «Святой Илья горы Тбау».">
+<meta property="og:url" content="https://kadaeg.miyu.academy/">
+<meta property="og:image" content="https://kadaeg.miyu.academy/assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1215'/%3E%3Cpath d='M18 4 9 18h6l-2 10 10-15h-6z' fill='%23e8893a'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/cormorant-garamond-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="prefetch" href="tbau/media/V1.mp4">
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('kadaeg.prefs')||'{}');document.documentElement.dataset.theme=p.theme||(matchMedia('(prefers-color-scheme: light)').matches?'paper':'night')}catch(e){}})()</script>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+/* VOICE: тихая библиотека в горном доме, вечер, лампа над полкой.
+   IDEA: настоящая книга на настоящей полке — её можно взять в руки и открыть.
+   COLOUR and TYPE: тёмная стена, тёплый свет лампы, дерево; Cormorant Garamond + PT Serif. */
+body{min-height:100svh;display:flex;flex-direction:column}
+.wall{position:fixed;inset:0;z-index:0;background:
+  radial-gradient(70% 55% at 50% 18%,color-mix(in srgb,var(--fire) 22%,transparent),transparent 70%),
+  radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 70%)}
+[data-theme=paper] .wall{background:radial-gradient(70% 55% at 50% 18%,#fff6dd,transparent 70%),radial-gradient(120% 80% at 50% 0%,#efe6d2,#d9cdb4 75%)}
+header.top{position:relative;z-index:5;display:flex;align-items:center;gap:12px;padding:calc(18px + env(safe-area-inset-top)) max(5vw,20px) 0}
+.logo{font:600 30px/1 "Cormorant Garamond",serif;letter-spacing:.02em;color:var(--ink);text-decoration:none}
+.logo span{color:var(--fire)}
+.top .sp{flex:1}
+.tbtn{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.tbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.intro{position:relative;z-index:5;text-align:center;padding:clamp(18px,5vh,64px) 22px 0}
+.intro h1{font-size:clamp(40px,9vw,78px);color:var(--ink)}
+.intro h1 i{font-weight:500;color:var(--fire)}
+.intro p{color:var(--mute);max-width:40ch;margin:14px auto 0;font-size:17px;line-height:1.6}
+
+/* shelf */
+.room{position:relative;z-index:5;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:30px 0 0}
+.row{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1.4vw,14px);padding:0 16px;perspective:1600px;height:clamp(340px,56vh,560px)}
+.lamp{position:absolute;left:50%;top:-40px;width:min(90vw,760px);height:120%;transform:translateX(-50%);background:radial-gradient(50% 60% at 50% 0%,#ffcf8a2e,transparent 70%);pointer-events:none}
+[data-theme=paper] .lamp{background:radial-gradient(50% 60% at 50% 0%,#fff3d040,transparent 70%)}
+.plank{position:relative;height:38px;margin:0 auto;width:min(100%,1100px);background:
+  linear-gradient(180deg,#8a5a34 0,#6e4426 18%,#5a361e 60%,#3b2414 100%);box-shadow:0 26px 50px #000b,inset 0 2px 0 #b07a4c66;border-radius:3px}
+.plank::before{content:"";position:absolute;inset:0;opacity:.45;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='40'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.002 .35' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .14 0 0 0 0 .06 0 0 0 1.4 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E")}
+.plank::after{content:"";position:absolute;left:0;right:0;top:100%;height:60px;background:linear-gradient(#00000055,transparent)}
+.under{position:relative;z-index:5;text-align:center;padding:34px 22px calc(40px + env(safe-area-inset-bottom));color:var(--mute);font-size:14px;line-height:1.7}
+.under b{color:var(--ink);font-weight:400}
+.under a{color:var(--fire)}
+
+/* spines */
+.spine{--c:#5b1f22;position:relative;flex:none;width:clamp(30px,6vw,50px);height:var(--h,78%);border-radius:3px 3px 2px 2px;background:
+  linear-gradient(90deg,#0006 0,#fff2 12%,#0000 30%,#0000 70%,#0005 100%),var(--c);box-shadow:inset 0 0 0 1px #0004,0 8px 16px #0007;display:flex;align-items:center;justify-content:center;transform:rotate(var(--r,0deg));transform-origin:bottom}
+.spine::before{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .15' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E")}
+.spine span{writing-mode:vertical-rl;transform:rotate(180deg);font:500 clamp(13px,1.6vw,16px)/1 "Cormorant Garamond",serif;letter-spacing:.2em;color:#e9d9b8cc;text-transform:uppercase}
+.spine i{position:absolute;left:12%;right:12%;height:2px;background:#d8b46a88}
+.spine i:nth-of-type(1){top:9%}.spine i:nth-of-type(2){top:11%}.spine i:nth-of-type(3){bottom:9%}.spine i:nth-of-type(4){bottom:11%}
+.hide-sm{display:none}@media(min-width:620px){.hide-sm{display:flex}}
+
+/* the book */
+.bookw{position:relative;margin:0 clamp(18px,4vw,44px);height:94%;aspect-ratio:941/1672;flex:none;transform-style:preserve-3d;cursor:pointer;text-decoration:none;color:#f1ebde}
+.bk{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--ry,-24deg)) rotateX(var(--rx,3deg));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.bookw:hover .bk,.bookw:focus-visible .bk{--ry:-12deg}
+.f{position:absolute;inset:0;backface-visibility:hidden}
+.front{transform:translateZ(18px);transform-origin:left center;transition:transform 1.4s cubic-bezier(.6,.05,.3,1);border-radius:2px 6px 6px 2px;overflow:hidden;box-shadow:0 30px 60px #000c;background:#0b0e10}
+.front video,.front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.front::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,#0009 0,#fff3 2.2%,#0003 4.5%,transparent 9%),linear-gradient(180deg,#0b0e10cc 0%,transparent 32%,transparent 70%,#0b0e10dd 100%)}
+.front::after{content:"";position:absolute;inset:8px;z-index:3;border:1px solid #d8b46a55;border-radius:2px;pointer-events:none}
+.ttl{position:absolute;left:0;right:0;top:9%;z-index:4;text-align:center;padding:0 10%}
+.ttl small{display:block;font:500 11px/1 "PT Serif",serif;letter-spacing:.3em;text-transform:uppercase;color:#e8a660;margin-bottom:12px}
+.ttl b{display:block;font:600 clamp(26px,4.4vw,36px)/1 "Cormorant Garamond",serif;color:#f6efe0;text-shadow:0 2px 20px #000}
+.au{position:absolute;left:0;right:0;bottom:7%;z-index:4;text-align:center;font:italic 500 16px/1 "Cormorant Garamond",serif;color:#d9d2c3}
+.pages{width:32px;left:calc(100% - 18px);top:1.2%;bottom:1.2%;transform:rotateY(90deg);background:repeating-linear-gradient(0deg,#efe4cc 0 1px,#d6c7a4 1px 2px);border-radius:1px}
+.spn{width:36px;transform:rotateY(-90deg);left:-18px;background:linear-gradient(90deg,#120d09,#2a1d13 40%,#120d09);display:flex;align-items:center;justify-content:center}
+.spn span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 14px/1 "Cormorant Garamond",serif;letter-spacing:.18em;color:#d8b46a;text-transform:uppercase}
+.inside{transform:translateZ(16px);background:#f3ebd9;color:#2a221b;border-radius:2px 6px 6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12%;font:600 22px/1.1 "Cormorant Garamond",serif;box-shadow:inset 18px 0 30px -18px #0005}
+.inside em{display:block;font:italic 500 15px/1.4 "Cormorant Garamond",serif;color:#7a6a58;margin-top:12px}
+.back{transform:translateZ(-18px) rotateY(180deg);background:#1a1410;border-radius:6px 2px 2px 6px}
+.shadow{position:absolute;left:-6%;right:-14%;bottom:-14px;height:26px;background:radial-gradient(50% 50% at 50% 50%,#000a,transparent 70%);transform:translateZ(-30px)}
+.cta{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:34px;color:var(--mute);font-size:14px;text-align:center;padding:0 16px}
+.badge{text-decoration:none;white-space:nowrap;display:inline-flex;gap:8px;align-items:center;padding:10px 18px;border-radius:999px;background:var(--fire);color:var(--fire-ink);font:700 15px/1 "PT Serif",serif;box-shadow:0 10px 30px #0007;z-index:6}
+.bookw.opening .front{transform:translateZ(18px) rotateY(-155deg)}
+.bookw.opening .bk{--ry:0deg;--rx:0deg}
+.veil{position:fixed;inset:0;background:#0b0e10;z-index:80;opacity:0;pointer-events:none;transition:opacity .9s .7s}
+.veil.on{opacity:1}
+.bookw.opening{transition:transform 1.8s cubic-bezier(.6,.05,.3,1);transform:scale(2.4) translateY(-6%)}
+@keyframes sway{0%,100%{transform:rotateY(var(--ry,-24deg)) rotateX(var(--rx,3deg))}50%{transform:rotateY(calc(var(--ry,-24deg) + 5deg)) rotateX(var(--rx,3deg))}}
+.bk.idle{animation:sway 9s ease-in-out infinite}
+</style>
+</head>
+<body>
+<div class="wall" aria-hidden="true"></div><div class="fibres" aria-hidden="true"></div><div class="vign" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="logo" href="./">Кад<span>æ</span>г</a>
+  <div class="sp"></div>
+  <button class="tbtn" id="theme" type="button" aria-label="Сменить тему"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+</header>
+
+<section class="intro">
+  <h1>Живые книги <i>осетинских историй</i></h1>
+  <p>Кадæг по-осетински значит «сказание». Здесь редкие повести о горах Осетии оживают: с кадрами, погодой, звуком и картой мест, где всё случилось.</p>
+</section>
+
+<section class="room" aria-label="Книжная полка">
+  <div class="row">
+    <div class="lamp" aria-hidden="true"></div>
+    <div class="spine hide-sm" style="--c:#2b3a2e;--h:70%" aria-hidden="true"><i></i><i></i><span>скоро</span><i></i><i></i></div>
+    <div class="spine" style="--c:#5b1f22;--h:80%" aria-hidden="true"><i></i><i></i><span>скоро</span><i></i><i></i></div>
+    <a class="bookw" id="book" href="tbau/" aria-label="Открыть книгу «Святой Илья горы Тбау»">
+      <div class="bk idle" id="bk">
+        <div class="f back"></div>
+        <div class="f inside">Святой Илья<br>горы Тбау<em>Апрельской ночью над Даргавсом поднялась буря…</em></div>
+        <div class="f spn"><span>Святой Илья горы Тбау</span></div>
+        <div class="f pages"></div>
+        <div class="f front">
+          <img src="tbau/media/COVER-sm.webp" alt="">
+          <video muted loop playsinline autoplay preload="metadata" poster="tbau/media/COVER-sm.webp"><source src="tbau/media/V2.mp4" type="video/mp4"></video>
+          <div class="ttl"><small>Кадæг · I</small><b>Святой Илья горы Тбау</b></div>
+          <div class="au">барон Икскуль</div>
+        </div>
+        <div class="shadow"></div>
+      </div>
+    </a>
+    <div class="spine" style="--c:#273246;--h:86%;--r:-4deg" aria-hidden="true"><i></i><i></i><span>скоро</span><i></i><i></i></div>
+    <div class="spine hide-sm" style="--c:#5a4426;--h:74%;--r:-9deg" aria-hidden="true"><i></i><i></i><span>скоро</span><i></i><i></i></div>
+  </div>
+  <div class="plank" aria-hidden="true"></div>
+  <div class="cta"><a class="badge" href="tbau/" id="open2">Открыть книгу →</a><span>15 частей · около 2 часов · 35 кадров · карта мест</span></div>
+</section>
+
+<footer class="under">
+  <b>Святой Илья горы Тбау</b> — повесть барона Икскуля о дочери жреца и абреке, о священной роще и боге грома. 15 частей, около двух часов чтения.<br>
+  Скоро на полке появятся новые книги. Проект <a href="https://miyu.academy">MIYU Academy</a>.
+</footer>
+<div class="veil" id="veil" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<script>
+(() => {
+  const root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const P = (() => { try { return JSON.parse(localStorage.getItem('kadaeg.prefs') || '{}'); } catch (e) { return {}; } })();
+  document.getElementById('theme').addEventListener('click', () => {
+    P.theme = root.dataset.theme === 'paper' ? 'night' : 'paper'; root.dataset.theme = P.theme;
+    try { localStorage.setItem('kadaeg.prefs', JSON.stringify(P)); } catch (e) {}
+  });
+  const w = document.getElementById('book'), bk = document.getElementById('bk');
+  // tilt the book toward the pointer
+  if (!still) addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    bk.classList.remove('idle');
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    bk.style.setProperty('--ry', (-18 + x * 26).toFixed(1) + 'deg'); bk.style.setProperty('--rx', (4 - y * 10).toFixed(1) + 'deg');
+  });
+  // open the book, then go in
+  document.getElementById('open2').addEventListener('click', e => { if (!still) { e.preventDefault(); w.click(); } });
+  w.addEventListener('click', e => {
+    if (still || e.metaKey || e.ctrlKey) return;
+    e.preventDefault(); bk.classList.remove('idle'); w.classList.add('opening'); document.getElementById('veil').classList.add('on');
+    setTimeout(() => location.href = w.getAttribute('href'), 1650);
+  });
+  addEventListener('pageshow', () => { w.classList.remove('opening'); document.getElementById('veil').classList.remove('on'); });
+})();
+</script>
+</body>
+</html>
