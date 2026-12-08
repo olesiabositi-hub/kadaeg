@@ -36,15 +36,20 @@ const gloss = (s, seen) => esc(s).replace(reG, (m, a, w) => {
 });
 
 /* ---------- render ---------- */
+// focal point (x%, y%) of each vertical frame: what must stay in view when a portrait screen crops the sides
+const FOCAL = {'I-1':[42,45],'I-2':[52,45],'T1':[55,55],'I-4':[45,30],'I-5':[58,40],'I-6':[50,45],'I-7':[40,45],'II-1':[48,35],'II-2':[50,35],
+  'III-1':[52,55],'IV-1':[50,40],'V-1':[50,40],'V-2':[48,45],'V-3':[55,50],'VI-1':[50,50],'VII-1':[45,55],'VII-2':[50,45],'VIII-1':[50,45],
+  'IX-1':[45,55],'IX-2':[45,45],'IX-3':[55,50],'X-1':[45,45],'XII-1':[45,35],'XII-2':[45,45],'XII-3':[50,40],'XII-4':[55,45],'XII-5':[60,40],
+  'XII-6':[50,45],'XII-7':[50,40],'XII-8':[50,55],'XII-9':[50,35],'XII-10':[50,45],'XIII-1':[45,40],'XIII-2':[50,40],'XIII-3':[45,55]};
 const ORN = '<svg class="orn" viewBox="0 0 120 14" aria-hidden="true"><path d="M0 7h46M74 7h46" stroke="currentColor" stroke-width="1"/><path d="M60 1l6 6-6 6-6-6z" fill="none" stroke="currentColor"/><circle cx="60" cy="7" r="1.6" fill="currentColor"/></svg>';
 let K = 0, html = '', vi = 0;
 const media = (b, i) => {
   const c = b.f, cap = '<figcaption class="cap"><small>Кадр</small>' + esc(b.cap) + '</figcaption>';
-  const lq = '<img class="m lq" src="media/' + c + '-lq.webp" alt="" aria-hidden="true">';
+  const lq = '<img class="m lq" src="media/' + c + '-lq.webp" alt="" aria-hidden="true">', fp = FOCAL[c] || [50, 45];
   const hd = b.vid
     ? '<video class="m hd" muted playsinline loop preload="none" poster="media/' + c + '.webp" data-src="media/' + b.vid + '.mp4" aria-label="' + esc(b.cap) + '"></video>'
     : '<img class="m hd" data-src="media/' + c + '.webp" alt="' + esc(b.cap) + '" decoding="async">';
-  return '<figure class="shot" data-mood="' + b.mood + '" data-code="' + c + '">' + lq + hd + '<div class="fl"></div>' + cap + '</figure>';
+  return '<figure class="shot" data-mood="' + b.mood + '" data-code="' + c + '" style="--fx:' + fp[0] + '%;--fy:' + fp[1] + '%"><img class="bgb" src="media/' + c + '-lq.webp" alt="" aria-hidden="true"><div class="pic">' + lq + hd + '<div class="fl"></div></div>' + cap + '</figure>';
 };
 for (const ch of B.chapters) {
   const seen = new Set();
@@ -230,7 +235,9 @@ const onScroll = () => {
   for (const el of marks) { if (el.getBoundingClientRect().top < vh * .55) m = el.dataset.mood; else break; }
   setMode(m);
   // parallax & slow zoom on visible frames
-  if (!still) for (const s of shots) if (s._vis) { const b = s.getBoundingClientRect(), k = (b.top + b.height / 2 - vh / 2) / vh; s.querySelectorAll('.m').forEach(e => e.style.transform = 'translate3d(0,' + (k * 48).toFixed(1) + 'px,0) scale(' + (1.06 + .05 * k).toFixed(3) + ')'); }
+  if (!still) for (const s of shots) if (s._vis) { const b = s.getBoundingClientRect(), k = Math.max(-1, Math.min(1, (b.top + b.height / 2 - vh / 2) / vh));
+    s.querySelector('.bgb').style.transform = 'translate3d(0,' + (k * 40).toFixed(1) + 'px,0)';
+    const z = (1.035 - .035 * Math.abs(k)).toFixed(4); s.querySelectorAll('.m').forEach(e => e.style.transform = 'scale(' + z + ')'); }
   // chapter label & bookmark
   if (br.top < vh * .3 && br.bottom > 0) {
     cur = findTop();

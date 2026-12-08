@@ -8,7 +8,10 @@
 
 /* ---------- hero ---------- */
 .hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:grid;align-items:end;background:#0b0e10;color:#efe9dc;z-index:3}
-.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .bgb{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(38px) brightness(.55) saturate(1.15)}
+.hero .pic{position:absolute;inset:0;overflow:hidden}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 45%}
+
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0e1088 0%,transparent 28%,transparent 45%,#0b0e10d9 82%,#0b0e10 100%)}
 .ht{position:relative;z-index:2;padding:0 max(6vw,22px) calc(96px + env(safe-area-inset-bottom));max-width:780px;animation:rise 1.6s .3s both cubic-bezier(.2,.7,.2,1)}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}}
@@ -28,6 +31,12 @@
 .scroll-hint::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;background:#fff;border-radius:2px;animation:sh 1.8s infinite}
 @keyframes sh{to{transform:translateY(12px);opacity:0}}
 @media(min-width:900px){.scroll-hint{display:none}}
+@media (min-aspect-ratio:4/5){
+  .hero .pic{left:auto;width:calc(100svh * .5625);right:max(6vw,calc(50% - 100svh * .5625 - 10vw));box-shadow:0 0 120px #000d}
+  .hero::after{background:linear-gradient(90deg,#0b0e10f0 0%,#0b0e10aa 38%,transparent 62%),linear-gradient(180deg,transparent 70%,#0b0e10 100%)}
+  .ht{align-self:center;padding-bottom:0;max-width:min(52vw,760px,calc(100vw - 100svh * .5625 - 14vw))}
+  .ht h1{font-size:clamp(44px,5.6vw,104px)}
+}
 
 /* ---------- paper sheets ---------- */
 main{position:relative;z-index:3}
@@ -57,18 +66,27 @@ main{position:relative;z-index:3}
 .g.pl{text-decoration-style:dashed}
 .sep{text-align:center;color:var(--fog);letter-spacing:.8em;margin:2.2em 0;font-size:14px}
 
-/* ---------- frames ---------- */
-.shot{position:relative;z-index:4;height:min(94svh,900px);overflow:hidden;background:#0b0f12;margin:0;isolation:isolate}
-.shot .m{position:absolute;left:0;width:100%;height:116%;top:-8%;object-fit:cover;will-change:transform;transition:opacity 1.2s}
-.shot .lq{filter:blur(18px);transform:scale(1.1)}
+/* ---------- frames ----------
+   All frames are vertical 9:16. Portrait screens: full-bleed cover with a per-frame focal point.
+   Landscape screens: the whole frame, uncropped, over a blurred copy of itself; caption in the free field. */
+.shot{--fh:min(94svh,900px);position:relative;z-index:4;height:var(--fh);overflow:hidden;background:#0b0f12;margin:0;isolation:isolate}
+.shot .bgb{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(38px) brightness(.58) saturate(1.2);will-change:transform}
+.shot .pic{position:absolute;inset:0;overflow:hidden}
+.shot .m{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fx,50%) var(--fy,45%);transition:opacity 1.2s;will-change:transform}
+.shot .lq{filter:blur(14px)}
 .shot .m.hd{opacity:0}.shot .m.hd.on{opacity:1}
-@media(min-width:1100px){.shot .m{object-position:50% 38%}}
 .shot .fl{position:absolute;inset:0;background:#d8e6ff;opacity:0;mix-blend-mode:screen;pointer-events:none;z-index:2}
-.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0f1266 0%,transparent 22%,transparent 62%,#0b0f12e6 100%);z-index:2;pointer-events:none}
-.cap{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 max(6vw,22px) clamp(64px,10vh,96px);font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:clamp(24px,5.6vw,38px);line-height:1.15;text-wrap:balance;color:#f1ebde;max-width:900px;opacity:0;transform:translateY(14px);transition:opacity 1.4s,transform 1.4s}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0f1255 0%,transparent 20%,transparent 66%,#0b0f12e0 100%);z-index:2;pointer-events:none}
+.cap{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 max(6vw,22px) clamp(70px,10vh,96px);font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:clamp(24px,5.6vw,38px);line-height:1.15;text-wrap:balance;color:#f1ebde;max-width:900px;opacity:0;transform:translateY(14px);transition:opacity 1.4s,transform 1.4s}
 .shot.in .cap{opacity:1;transform:none}
 .cap small{display:block;font-family:"PT Serif",serif;font-style:normal;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#e8893a;margin-bottom:10px}
-
+@media (min-aspect-ratio:4/5){
+  .shot .pic{left:auto;right:auto;inset-block:0;width:calc(var(--fh) * .5625);left:calc(58% - var(--fh) * .28125);box-shadow:0 0 90px #000c}
+  .shot::after{background:linear-gradient(90deg,#0b0f12cc 0%,#0b0f1233 45%,transparent 60%),linear-gradient(180deg,#0b0f1255,transparent 18%,transparent 82%,#0b0f1288)}
+  .cap{right:auto;left:max(5vw,24px);bottom:auto;top:50%;transform:translateY(-40%);padding:0;width:calc(58vw - var(--fh) * .28125 - max(5vw,24px) - 48px);min-width:180px;font-size:clamp(24px,2.6vw,42px)}
+  .shot.in .cap{transform:translateY(-50%)}
+}
+@media (min-aspect-ratio:4/5) and (max-width:700px){.cap{font-size:20px}}
 /* ---------- end ---------- */
 .end{text-align:center;padding:60px 0 150px}
 .end h2{font-size:clamp(46px,10vw,76px);color:var(--ink)}
