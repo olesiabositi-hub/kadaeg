@@ -58,6 +58,8 @@ header.top{position:relative;z-index:5;display:flex;align-items:center;gap:12px;
 .spine::before{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .15' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E")}
 .spine span{writing-mode:vertical-rl;transform:rotate(180deg);font:500 clamp(13px,1.6vw,16px)/1 "Cormorant Garamond",serif;letter-spacing:.2em;color:#e9d9b8cc;text-transform:uppercase}
 .spine i{position:absolute;left:12%;right:12%;height:2px;background:#d8b46a88}
+.spine.live{text-decoration:none;cursor:pointer;transition:transform .35s ease,filter .35s ease}.spine.live span{color:#f1e3c2}
+.spine.live:hover,.spine.live:focus-visible{transform:translateY(-10px) rotate(var(--r,0deg));filter:brightness(1.15)}
 .spine i:nth-of-type(1){top:9%}.spine i:nth-of-type(2){top:11%}.spine i:nth-of-type(3){bottom:9%}.spine i:nth-of-type(4){bottom:11%}
 .hide-sm{display:none}@media(min-width:620px){.hide-sm{display:flex}}
 
@@ -126,7 +128,7 @@ header.top{position:relative;z-index:5;display:flex;align-items:center;gap:12px;
         <div class="shadow"></div>
       </div>
     </a>
-    <div class="spine" style="--c:#273246;--h:86%;--r:-4deg" aria-hidden="true"><i></i><i></i><span>скоро</span><i></i><i></i></div>
+    <a class="spine live" href="tkhost/" style="--c:#273246;--h:86%;--r:-4deg" aria-label="Открыть книгу «Серебряные оковы Тхоста»"><i></i><i></i><span>Оковы Тхоста</span><i></i><i></i></a>
     <div class="spine hide-sm" style="--c:#5a4426;--h:74%;--r:-9deg" aria-hidden="true"><i></i><i></i><span>скоро</span><i></i><i></i></div>
   </div>
   <div class="plank" aria-hidden="true"></div>
@@ -135,6 +137,7 @@ header.top{position:relative;z-index:5;display:flex;align-items:center;gap:12px;
 
 <footer class="under">
   <b>Святой Илья горы Тбау</b> — повесть барона Владимира Яковлевича Икскуля о дочери жреца и абреке, о священной роще и боге грома. 15 частей, около двух с половиной часов чтения.<br>
+  <a href="tkhost/"><b>Серебряные оковы Тхоста</b></a> — три предания Унала из сборника 1870 года, записанные Джантемиром Шанаевым: девочка-чародейка, исчезнувший дзуар Тхост и Уастырджи в поисках Маргуца. Около 14 минут чтения.<br>
   Скоро на полке появятся новые книги. Проект <a href="https://miyu.academy">MIYU Academy</a>.
 </footer>
 <div class="veil" id="veil" aria-hidden="true"></div>
